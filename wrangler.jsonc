@@ -1,0 +1,23 @@
+{
+  "name": "personallearn-ai",
+  "main": "dist/worker/index.js",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "personallearn",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Quory me",
+    "OPENAI_BASE_URL": "https://freebuff.com/api/v1/paid",
+    "OPENAI_MODEL": "gpt-4o-mini"
+  }
+}

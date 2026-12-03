@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brand-50: #f4f2ff;
+  --color-brand-100: #eae6ff;
+  --color-brand-200: #d8d1ff;
+  --color-brand-300: #bcaeff;
+  --color-brand-400: #9a83ff;
+  --color-brand-500: #7d5ffb;
+  --color-brand-600: #6847f1;
+  --color-brand-700: #5735d8;
+  --color-brand-800: #472bad;
+  --color-brand-900: #241a5c;
+  --color-ink: #171433;
+  --color-muted: #6b6885;
+  --color-mist: #f7f6fc;
+  --color-line: #e8e5f4;
+  --color-strong: #0f9d6e;
+  --color-practice: #d98a0b;
+  --color-gap: #d94a6a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-mist text-ink font-sans antialiased;
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(23,20,51,0.04),0_12px_32px_-24px_rgba(23,20,51,0.35)];
+  }
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+  .label {
+    @apply block text-sm font-semibold text-ink;
+  }
+  .input {
+    @apply mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-slate-400 transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-brand-50 hover:text-brand-700;
+  }
+  .sidebar-link-active {
+    @apply bg-brand-600 text-white shadow-sm hover:bg-brand-600 hover:text-white;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flow-line {
+  background-image: linear-gradient(90deg, #d8d1ff 0%, #bcaeff 50%, #d8d1ff 100%);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d1ff;
+  border-radius: 999px;
+  border: 3px solid #f7f6fc;
+}
