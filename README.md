@@ -4,7 +4,9 @@
 
 A diagnostic-first learning platform for Innovate India Hackathon 2026 (Round 2 prototype). Instead of only marking an answer wrong, Quory me identifies the earlier concept that caused the error, asks a confirmation question, builds a prerequisite-aware learning path, teaches it, then reassesses and measures real improvement.
 
-Live demo: **https://personalearn-ai-2-0-exs599-preview.freebuff.site**
+**Live app:** [personalearn-ai-2-0-exs599-preview.freebuff.site](https://personalearn-ai-2-0-exs599-preview.freebuff.site)
+
+Demo password for every seeded account: **`Demo@2026`** (see §2 for the accounts).
 
 ---
 
