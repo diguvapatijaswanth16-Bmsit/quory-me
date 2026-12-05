@@ -27,12 +27,30 @@ function rateLimit(store: Map<string, { count: number; resetAt: number }>, key: 
 
 // ---------------------------------- security ----------------------------------
 
+/**
+ * Browsers set Sec-Fetch-Site themselves and page scripts cannot forge it, so it
+ * is the reliable same-origin signal when the app is served through a preview
+ * proxy whose forwarded Host no longer matches the Origin the page reports.
+ * Requests without that header (server-side tests, curl) fall back to comparing
+ * the Origin host with the request host.
+ */
+function sameOriginRequest(req: { header: (name: string) => string | undefined }): boolean {
+  const fetchSite = req.header('sec-fetch-site');
+  if (fetchSite) return fetchSite === 'same-origin' || fetchSite === 'none';
+  const origin = req.header('origin');
+  if (!origin) return true;
+  const host = req.header('x-forwarded-host') ?? req.header('host');
+  try {
+    return !!host && new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 app.use('/api/*', async (c, next) => {
   const method = c.req.method;
   if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
-    const origin = c.req.header('origin');
-    const host = c.req.header('host');
-    if (origin && host && new URL(origin).host !== host) {
+    if (!sameOriginRequest(c.req)) {
       return c.json({ error: 'Cross-origin request blocked.' }, 403);
     }
     const hasBody = (c.req.header('content-length') ?? '0') !== '0' || !!c.req.header('transfer-encoding');
